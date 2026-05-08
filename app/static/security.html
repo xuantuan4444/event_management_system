@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security | EventHub Verify</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260406-contact-stack-fab" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="secondary-link" href="/dashboard">&#8592; Back to dashboard</a>
+        <div class="topbar-actions">
+          <div class="account-anchor">
+            <button class="account-trigger" data-testid="account-trigger" type="button" aria-label="Account">
+              <span data-testid="account-avatar">U</span>
+            </button>
+            <div class="account-menu hidden" data-testid="account-menu">
+              <p class="menu-name" data-testid="account-menu-name">User</p>
+              <p class="menu-email" data-testid="account-menu-email">email@example.com</p>
+              <a class="menu-link" data-testid="account-detail-link" href="/account">Account detail</a>
+              <a class="menu-link" data-testid="account-billing-link" href="/account/billing">Billing</a>
+              <a class="menu-link" data-testid="account-security-link" href="/account/security">Security &amp; Privacy</a>
+              <button class="menu-link danger-link" data-testid="account-logout" type="button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-shell account-page">
+        <section class="profile-header-card">
+          <div class="profile-header-main">
+            <div class="profile-avatar-stack">
+              <div class="profile-avatar-large" data-testid="profile-avatar">U</div>
+            </div>
+            <div class="profile-header-copy">
+              <p class="eyebrow">Security &amp; Privacy</p>
+              <h1>Security and privacy</h1>
+              <p id="security-hero-copy" class="hero-copy">Loading your account security overview...</p>
+              <span id="profile-role" class="profile-role-chip">user</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section" id="account-security-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Security &amp; Privacy</p>
+              <h2>Terms, privacy notes, and password policy</h2>
+            </div>
+          </div>
+          <div class="wallet-panel-grid security-panel-grid">
+            <section class="admin-card privacy-card privacy-card-wide">
+              <div class="section-heading compact-heading">
+                <div>
+                  <p class="eyebrow">Terms &amp; Privacy</p>
+                  <h3>Account terms</h3>
+                </div>
+              </div>
+              <div class="privacy-note-list">
+                <article class="profile-field">
+                  <span>Privacy</span>
+                  <strong>Your profile details are used only for ticketing, billing, and organizer verification inside this coursework system.</strong>
+                </article>
+                <article class="profile-field">
+                  <span>Terms</span>
+                  <strong>Event reservations deduct only your balance. If the balance is not enough, top up first and try again.</strong>
+                </article>
+                <article class="profile-field">
+                  <span>Password changes</span>
+                  <strong>If you want to update your password, click <button class="policy-inline-link policy-inline-button" id="security-change-password-link" type="button">Change password</button>.</strong>
+                </article>
+                <article class="profile-field">
+                  <span>Security</span>
+                  <strong>Use a strong password and update it immediately if you suspect account access from someone else.</strong>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <div id="security-password-modal" class="admin-modal hidden" aria-hidden="true">
+        <div class="admin-modal-backdrop" data-security-password-action="close"></div>
+        <div class="admin-modal-dialog admin-card security-password-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="security-password-title">
+          <div class="admin-modal-header">
+            <div>
+              <p class="eyebrow">Password changes</p>
+              <h3 id="security-password-title">Change password</h3>
+              <p class="subtle security-modal-copy">Enter your current password and your new password here. When you press Enter, the system will ask for one final confirmation.</p>
+            </div>
+            <button class="secondary-button" id="security-password-close" type="button" data-security-password-action="close">Close</button>
+          </div>
+          <form id="security-password-form" class="form-grid admin-modal-form">
+            <label>
+              Current password
+              <input id="security-current-password" type="password" minlength="8" autocomplete="current-password" required />
+            </label>
+            <label>
+              New password
+              <input id="security-new-password" type="password" minlength="8" autocomplete="new-password" required />
+            </label>
+            <div class="button-row security-modal-actions">
+              <button class="secondary-button danger-button" id="security-password-cancel" type="button" data-security-password-action="close">Cancel</button>
+              <button class="primary-button" id="security-password-enter" type="submit">Enter</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="security-password-confirm-modal" class="admin-modal hidden" aria-hidden="true">
+        <div class="admin-modal-backdrop" data-security-confirm-action="close"></div>
+        <div class="admin-modal-dialog admin-card security-password-confirm-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="security-password-confirm-title">
+          <div class="admin-modal-header">
+            <div>
+              <p class="eyebrow">Confirmation</p>
+              <h3 id="security-password-confirm-title">Are you sure you want to continue?</h3>
+              <p class="subtle security-modal-copy">You are about to update your account password. Please confirm before the system sends the change request.</p>
+            </div>
+            <button class="secondary-button" id="security-password-confirm-close" type="button" data-security-confirm-action="close">Close</button>
+          </div>
+          <div class="button-row security-modal-actions">
+            <button class="secondary-button danger-button" id="security-password-confirm-cancel" type="button" data-security-confirm-action="close">Cancel</button>
+            <button class="primary-button" id="security-password-confirm-go" type="button">Change password</button>
+          </div>
+        </div>
+      </div>
+      <div class="global-footer-host" data-global-footer-host></div>
+    </div>
+
+    <script type="module" src="/static/security.js?v=20260406-issue-report-fab"></script>
+  </body>
+</html>
+
+
+

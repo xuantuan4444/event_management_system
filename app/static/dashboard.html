@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | EventHub Verify</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260406-contact-stack-fab" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand-row">
+          <a class="brand-mark admin-topbar-link" href="/dashboard" data-admin-brand="true">EventHub Verify</a>
+          <div class="admin-topbar-nav" data-testid="topbar-about-nav">
+            <span class="admin-topbar-separator" aria-hidden="true">|</span>
+            <a class="admin-nav-button" href="/aboutus" data-testid="aboutus-link">About Us</a>
+            <span class="admin-topbar-separator" aria-hidden="true">|</span>
+            <a class="admin-nav-button" href="/activity" data-testid="activity-link">Your activity</a>
+          </div>
+          <div id="admin-topbar-nav" class="admin-topbar-nav hidden" data-testid="admin-topbar-nav">
+            <span class="admin-topbar-separator" aria-hidden="true">|</span>
+            <a class="admin-nav-button" href="/admin/manager" data-admin-view="manager" data-testid="admin-manager-link">Manager</a>
+            <span class="admin-topbar-separator" aria-hidden="true">|</span>
+            <a class="admin-nav-button" href="/admin/analytics" data-admin-view="analysis" data-testid="admin-analytics-link">Chart Analysis</a>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="welcome-text" id="welcome-text">Welcome</span>
+          <span class="topbar-role-chip" data-testid="user-role-chip">user</span>
+          <div class="account-anchor">
+            <button class="account-trigger" data-testid="account-trigger" type="button" aria-label="Account">
+              <span data-testid="account-avatar">U</span>
+            </button>
+            <div class="account-menu hidden" data-testid="account-menu">
+              <p class="menu-name" data-testid="account-menu-name">User</p>
+              <p class="menu-email" data-testid="account-menu-email">email@example.com</p>
+              <a class="menu-link" data-testid="account-detail-link" href="/account">Account detail</a>
+              <a class="menu-link" data-testid="account-billing-link" href="/account/billing">Billing</a>
+              <a class="menu-link" data-testid="account-security-link" href="/account/security">Security &amp; Privacy</a>
+              <button class="menu-link danger-link" data-testid="account-logout" type="button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-shell">
+        <section class="hero-banner hero-banner-stage">
+          <div id="event-grid" class="event-grid event-grid-hero" data-testid="event-grid"></div>
+        </section>
+
+        <div id="dashboard-console" class="dashboard-console">
+          <div class="dashboard-console-stage">
+            <section class="page-section dashboard-board-section admin-view-panel" data-admin-panel="event-board">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Event Board</p>
+                  <h2>Explore What's On</h2>
+                </div>
+                <div class="section-heading-actions">
+                  <span class="analytics-sidebar-count" data-testid="event-count">0 events</span>
+                  <button class="secondary-button" id="refresh-events" type="button">Refresh</button>
+                </div>
+              </div>
+              <div class="event-board-toolbar">
+                <label class="event-toolbar-field event-toolbar-search">
+                  Search
+                  <div class="event-search-control">
+                    <input id="event-search" type="search" placeholder="Search by title, venue, or description" />
+                  </div>
+                </label>
+                <label class="event-toolbar-field">
+                  Category
+                  <select id="event-category-filter">
+                    <option value="">All categories</option>
+                  </select>
+                </label>
+                <label class="event-toolbar-field">
+                  Location
+                  <select id="event-location-filter">
+                    <option value="">All locations</option>
+                  </select>
+                </label>
+                <label class="event-toolbar-field">
+                  Pricing
+                  <select id="event-price-filter">
+                    <option value="">All events</option>
+                    <option value="free">Free</option>
+                    <option value="paid">Paid</option>
+                  </select>
+                </label>
+                <label class="event-toolbar-field">
+                  Sort
+                  <select id="event-sort">
+                    <option value="soonest">Soonest</option>
+                    <option value="latest">Latest</option>
+                    <option value="price-high">Highest price</option>
+                    <option value="seats-low">Fewest seats left</option>
+                  </select>
+                </label>
+                <div class="event-toolbar-action">
+                  <button class="event-search-button" id="event-search-submit" type="button" aria-label="Search events">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M10.5 4a6.5 6.5 0 1 0 4.011 11.615l4.437 4.436 1.414-1.414-4.436-4.437A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" fill="currentColor" />
+                    </svg>
+                    <span>Search</span>
+                  </button>
+                </div>
+              </div>
+              <p id="event-board-state" class="subtle event-board-state">Showing all events.</p>
+              <div id="event-match-list" class="event-match-list" data-testid="event-match-list"></div>
+            </section>
+
+            <section id="admin-section" class="page-section admin-view-panel hidden" data-testid="admin-section" data-admin-panel="manager">
+              <div class="section-heading">
+                <div>
+                  
+                  <h2>Event Management</h2>
+                </div>
+              </div>
+
+              <section class="admin-card admin-manager-card">
+                <div class="admin-studio-head">
+                  <div>
+                    <p class="eyebrow">Event Inventory</p>
+                    <h3>Moderation queue and event inventory</h3>
+                    <p class="subtle">Review pending user event requests, approve or reject them, and keep the published event inventory under control.</p>
+                  </div>
+                  <div class="admin-manager-head-actions">
+                    <span id="admin-manager-count" class="analytics-sidebar-count">0 events</span>
+                    <button class="primary-button admin-create-trigger" id="admin-open-create" data-testid="admin-open-create" type="button">+ Add event</button>
+                  </div>
+                </div>
+
+                <div id="admin-manager-list" class="admin-manager-list">No events available yet.</div>
+
+                <section class="admin-attendee-panel attendee-card">
+                  <div class="admin-attendee-panel-head">
+                    <div>
+                      <p class="eyebrow">Registrations</p>
+                      <h4>Attendee detail</h4>
+                    </div>
+                    <p class="subtle">Pick one event from the manager list and click <strong>Attendees</strong>.</p>
+                  </div>
+                  <div id="attendee-list" data-testid="attendee-list">Select an event and click "Attendees".</div>
+                </section>
+              </section>
+            </section>
+
+            <section id="admin-analysis-section" class="page-section admin-view-panel hidden" data-admin-panel="analysis">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Chart Analysis</p>
+                  <h2>Revenue, occupancy, markets, and audience distribution</h2>
+                </div>
+                <a class="secondary-button" href="/admin/analytics">Open full page</a>
+              </div>
+
+              <section class="admin-card admin-analysis-card admin-analysis-card-expanded">
+                <p class="subtle" id="admin-analysis-summary">Open the dedicated analytics page to inspect profit, customer mix, and per-event distribution in a cleaner management view.</p>
+
+                <div class="admin-analysis-preview-grid">
+                  <article>
+                    <span>Revenue</span>
+                    <strong id="analytics-total-revenue" data-testid="analytics-total-revenue">$0</strong>
+                  </article>
+                  <article>
+                    <span>Registrations</span>
+                    <strong id="analytics-total-registrations" data-testid="analytics-total-registrations">0</strong>
+                  </article>
+                  <article>
+                    <span>Occupancy</span>
+                    <strong id="analytics-occupancy-rate" data-testid="analytics-occupancy-rate">0%</strong>
+                  </article>
+                  <article>
+                    <span>Average Ticket</span>
+                    <strong id="analytics-average-ticket" data-testid="analytics-average-ticket">$0</strong>
+                  </article>
+                </div>
+
+                <div class="admin-analysis-meta">
+                  <article>
+                    <span>Customer mix</span>
+                    <strong id="analytics-customer-ratio">0% / 0%</strong>
+                  </article>
+                  <article>
+                    <span>Events tracked</span>
+                    <strong id="admin-analytics-event-count">0</strong>
+                  </article>
+                  <article>
+                    <span>Markets</span>
+                    <strong id="admin-analytics-market-count">0</strong>
+                  </article>
+                </div>
+
+                <a class="primary-button admin-analysis-link" href="/admin/analytics">Go to analytics details</a>
+              </section>
+            </section>
+          </div>
+        </div>
+      </main>
+      <div class="global-footer-host" data-global-footer-host></div>
+    </div>
+
+    <div id="admin-event-modal" class="admin-modal hidden" data-testid="admin-event-modal" aria-hidden="true">
+      <div class="admin-modal-backdrop" data-action="close-admin-modal"></div>
+      <div class="admin-modal-dialog admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="admin-modal-header">
+          <div>
+            <p class="eyebrow">Admin Studio</p>
+            <h3 id="admin-modal-title">Create event</h3>
+            <p class="subtle" id="admin-modal-subtitle">Add a new event and save it straight to MongoDB.</p>
+          </div>
+          <button class="secondary-button admin-modal-close" id="admin-modal-close" type="button">Close</button>
+        </div>
+
+        <form id="admin-form" class="form-grid admin-modal-form">
+          <input id="admin-event-id" type="hidden" />
+          <label>
+            Event title
+            <input id="admin-title" data-testid="admin-title" type="text" required />
+          </label>
+          <label>
+            Signature location
+            <div class="location-input-row">
+              <input id="admin-location" type="text" required />
+              <input id="admin-latitude" type="hidden" />
+              <input id="admin-longitude" type="hidden" />
+              <button class="secondary-button location-picker-trigger" id="admin-location-picker" type="button" aria-label="Open location picker">
+                <svg class="location-picker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21s6-5.33 6-11a6 6 0 1 0-12 0c0 5.67 6 11 6 11Zm0-8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <label class="full-width">
+            Description
+            <textarea id="admin-description" rows="5" placeholder="Write one clear description shown in the event detail page." required></textarea>
+          </label>
+          <label class="full-width">
+            Venue details
+            <textarea id="admin-venue-details" rows="3" placeholder="Address, floor, parking, entrance, check-in notes"></textarea>
+          </label>
+          <label>
+            Start time
+            <input id="admin-start-at" type="datetime-local" required />
+          </label>
+          <label>
+            Capacity
+            <input id="admin-capacity" type="number" min="1" required />
+          </label>
+          <label>
+            Ticket price (USD)
+            <input id="admin-price" type="number" min="0" step="1" required />
+          </label>
+          <label>
+            Category
+            <input id="admin-category" type="text" placeholder="Workshop, Showcase, Career Night" />
+          </label>
+          <label>
+            Event format
+            <select id="admin-event-format">
+              <option value="Offline">Offline</option>
+              <option value="Online">Online</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </label>
+          <label>
+            Registration deadline
+            <input id="admin-registration-deadline" type="datetime-local" />
+          </label>
+          <label>
+            Organizer name
+            <input id="admin-organizer-name" type="text" placeholder="EventHub Verify Studio" />
+          </label>
+          <label class="full-width">
+            Speaker lineup
+            <textarea id="admin-speaker-lineup" rows="4" placeholder="One speaker per line"></textarea>
+          </label>
+          <label class="full-width">
+            Ticket types
+            <textarea id="admin-ticket-types" rows="4" placeholder="One ticket per line: Label | price | details"></textarea>
+          </label>
+          <label>
+            Map URL
+            <input id="admin-map-url" type="url" placeholder="https://maps.google.com/..." />
+          </label>
+          <label>
+            Support email
+            <input id="admin-contact-email" type="email" placeholder="team@example.com" />
+          </label>
+          <label>
+            Support phone
+            <input id="admin-contact-phone" type="text" placeholder="0365349036" />
+          </label>
+          <label class="full-width">
+            Refund policy
+            <textarea id="admin-refund-policy" rows="3" placeholder="Explain refund timing and any cut-off window"></textarea>
+          </label>
+          <label class="full-width">
+            Check-in policy
+            <textarea id="admin-check-in-policy" rows="3" placeholder="Explain QR check-in, arrival timing, and on-site instructions"></textarea>
+          </label>
+          <label class="full-width">
+            Add gallery image (URL or static path)
+            <div class="image-editor-input-row">
+              <input id="admin-image-url" type="text" placeholder="/static/images/default-event.svg" />
+              <button class="secondary-button" id="admin-image-add" type="button">Add image</button>
+            </div>
+          </label>
+          <div class="full-width image-editor-panel">
+            <input id="admin-image-files" type="file" accept="image/*" multiple hidden />
+            <div id="admin-image-dropzone" class="admin-image-dropzone" tabindex="0" role="button" aria-label="Drop gallery images or browse files">
+              <div class="admin-image-dropzone-copy">
+                <strong>Drop multiple images here</strong>
+                <p class="subtle">Images are saved with the event. Drag the gallery cards below to reorder the cover and slide order.</p>
+              </div>
+              <button class="secondary-button" id="admin-image-browse" type="button">Browse files</button>
+            </div>
+            <div class="admin-image-preview-shell">
+              <img id="admin-image-preview" class="admin-image-preview" src="/static/images/default-event.svg" alt="Event gallery cover preview" />
+            </div>
+            <div class="image-editor-meta">
+              <p id="admin-image-status" class="subtle">No custom images yet. The viewer will see the default artwork until you add photos.</p>
+              <button class="secondary-button" id="admin-image-clear" type="button">Clear gallery</button>
+            </div>
+            <div id="admin-image-gallery" class="admin-image-gallery">No custom images added yet.</div>
+          </div>
+          <div class="button-row full-width admin-modal-actions">
+            <button class="primary-button" data-testid="admin-save" type="submit">Save event</button>
+            <button class="secondary-button" id="admin-reset" type="button">Reset form</button>
+            <button class="secondary-button danger-button" id="admin-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="dashboard-registration-modal" class="admin-modal hidden" data-testid="dashboard-registration-modal" aria-hidden="true">
+  <div class="admin-modal-backdrop" data-action="close-dashboard-registration"></div>
+  <div class="admin-modal-dialog admin-card detail-registration-dialog" role="dialog" aria-modal="true" aria-labelledby="dashboard-registration-title">
+    <div class="admin-modal-header">
+      <div>
+        <p class="eyebrow">Registration flow</p>
+        <h3 id="dashboard-registration-title">Reserve your seat</h3>
+        <p class="subtle">Choose ticket quantity and attendee details without leaving the dashboard.</p>
+      </div>
+      <button class="secondary-button" id="dashboard-registration-close" type="button">Close</button>
+    </div>
+
+    <div class="detail-registration-shell">
+      <form id="dashboard-registration-form" class="form-grid detail-registration-form">
+        <label>
+          Ticket quantity
+          <input id="dashboard-registration-quantity" type="number" min="1" max="5" value="1" required />
+        </label>
+        <label>
+          Attendee name
+          <input id="dashboard-registration-name" type="text" required />
+        </label>
+        <label>
+          Attendee email
+          <input id="dashboard-registration-email" type="email" required />
+        </label>
+        <label>
+          Contact phone
+          <input id="dashboard-registration-phone" type="tel" required />
+        </label>
+        <div class="detail-registration-priority-row">
+          <article id="dashboard-registration-quantity-focus" class="detail-registration-focus-card"></article>
+          <article id="dashboard-registration-price-focus" class="detail-registration-focus-card is-price"></article>
+        </div>
+        <div class="button-row detail-registration-actions">
+          <button class="primary-button" id="dashboard-registration-submit" type="submit">Confirm reservation</button>
+          <button class="secondary-button danger-button" id="dashboard-registration-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <aside class="detail-registration-summary">
+        <p class="eyebrow">Confirmation</p>
+        <div id="dashboard-registration-summary" class="detail-registration-summary-card"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script type="module" src="/static/dashboard.js?v=20260406-issue-report-fab"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
